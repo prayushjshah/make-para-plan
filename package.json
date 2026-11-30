@@ -1,0 +1,13 @@
+{
+  "name": "make-para-plan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agent skill: a building's DXF drawing set -> a live, linked parametric web app (plans, sections, elevations, 3D, statements, PreDCR export).",
+  "scripts": {
+    "test": "python -P tests/run_all.py",
+    "check-env": "python -P scripts/check_env.py",
+    "demo": "python -P tests/run_all.py && python tests/_run/tower_m/app/tools/serve.py 8790",
+    "start": "npm run demo"
+  },
+  "engines": { "node": ">=16" }
+}

@@ -1,0 +1,44 @@
+# Runs the tests, then publishes the demo app they build (the synthetic test
+# tower, no client data) to GitHub Pages on every push to main.
+# One-time setup: repo Settings -> Pages -> Source: GitHub Actions.
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: python -m pip install -r requirements.txt
+      - name: the whole pipeline on four synthetic drawing sets
+        run: python -P tests/run_all.py
+      - name: the demo app (the test tower)
+        run: |
+          mkdir -p _site
+          cp -r tests/_run/tower_m/app/. _site/
+          rm -rf _site/tests/out _site/_work
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

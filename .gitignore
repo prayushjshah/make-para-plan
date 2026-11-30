@@ -1,0 +1,14 @@
+# written by tests/run_all.py and verify_app.py
+/tests/_run/
+/template/tests/out/
+# python / node / editors / OS
+__pycache__/
+*.pyc
+*.tmp
+node_modules/
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1e3">
+<title>Building · Linked set</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='9' fill='%23f2ea4b'/%3E%3Cpath d='M10 24V9h7l5 4v11z' fill='%234f6a2c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=9">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><b>Building</b><small>Full drawing set · every drawing linked, live</small></div></div>
+  <nav class="seg" role="tablist" aria-label="View">
+    <button role="tab" data-view="model" aria-selected="false">Model</button>
+    <button role="tab" data-view="linked" aria-selected="true">Linked</button>
+    <button role="tab" data-view="sheets" aria-selected="false">Sheets</button>
+    <button role="tab" data-view="numbers" aria-selected="false">Numbers</button>
+  </nav>
+  <div class="acts">
+    <button class="icon" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="icon" data-act="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    <div class="menu">
+      <button class="tonal" data-act="menu" aria-haspopup="true">Export</button>
+      <div class="pop" role="menu">
+        <button role="menuitem" data-act="export-set">Whole drawing set (.dxf)</button>
+        <button role="menuitem" data-act="export-xlsx">Numbers (.xlsx)</button>
+        <button role="menuitem" data-act="export-approval">Approval drawing set (PreDCR .dxf)</button>
+        <hr>
+        <button role="menuitem" data-act="export-json">Building model (.json)</button>
+        <button role="menuitem" data-act="export-dxf">Current drawing (.dxf)</button>
+        <button role="menuitem" data-act="export-png">Current view (.png)</button>
+        <button role="menuitem" data-act="import">Open model…</button>
+        <hr>
+        <button role="menuitem" data-act="reset">Back to the drawing</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Building summary"></section>
+
+<main>
+  <section class="view" id="view-model" hidden aria-label="3D model">
+    <canvas id="c3d" tabindex="0" aria-label="3D model of the building. Click a floor to select it; drag the arrows to edit."></canvas>
+    <aside class="card levels" id="levels" aria-label="Levels"></aside>
+    <aside class="card side" id="side-model" aria-label="Selection"></aside>
+    <div class="hint">Drag to orbit · right-drag to pan · scroll to zoom · click a floor</div>
+  </section>
+
+  <section class="view" id="view-linked" aria-label="Linked drawings">
+    <div class="linked">
+      <div class="pane card" id="pane-a"><header><select data-pane="0" aria-label="Plan"></select><em>drag a façade</em><button class="icon sm" data-act="fit-pane" data-pane="0" title="Fit" aria-label="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header><canvas tabindex="0" aria-label="Plan"></canvas></div>
+      <div class="pane card" id="pane-b"><header><select data-pane="1" aria-label="Elevation"></select><em>drag a side or a floor line</em><button class="icon sm" data-act="fit-pane" data-pane="1" title="Fit" aria-label="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header><canvas tabindex="0" aria-label="Elevation"></canvas></div>
+      <div class="pane card" id="pane-c"><header><select data-pane="2" aria-label="Section"></select><em>drag a side or a floor line</em><button class="icon sm" data-act="fit-pane" data-pane="2" title="Fit" aria-label="Fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></header><canvas tabindex="0" aria-label="Section"></canvas></div>
+      <div class="pane card three" id="pane-d"><header><span>3D model</span><em>follows every drawing</em></header><canvas id="c3m" aria-label="3D model"></canvas></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-sheets" hidden aria-label="Drawing sheets">
+    <aside class="card shelf" id="shelf" aria-label="Sheets"></aside>
+    <div class="paper"><canvas id="c2d" tabindex="0" aria-label="Drawing sheet"></canvas><div class="zoom"><button class="icon sm" data-act="fit" title="Fit sheet" aria-label="Fit sheet"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
+    <aside class="card side" id="side-sheet" aria-label="Sheet"></aside>
+  </section>
+
+  <section class="view scroll" id="view-numbers" hidden aria-label="Area statements">
+    <div class="grid" id="numbers"></div>
+  </section>
+</main>
+
+<div id="snack" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="data/drawings.js?v=9"></script>
+<script src="js/building.js?v=9"></script>
+<script src="js/engine.js?v=9"></script>
+<script src="js/segments.js?v=9"></script>
+<script src="js/sheets.js?v=9"></script>
+<script src="js/view3d.js?v=9"></script>
+<script src="js/numbers.js?v=9"></script>
+<script src="js/approval_template.js?v=1"></script>
+<script src="js/approval.js?v=1"></script>
+<script src="js/approval_adapter.js?v=1"></script>
+<script src="js/export.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
+</body>
+</html>

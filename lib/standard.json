@@ -1,0 +1,442 @@
+{
+ "name": "Pivot drawing standard",
+ "version": 1,
+ "about": "Pivot drawing standard, shared by every building app. Groups are the semantic layers every app draws and exports with (DW-*); keywords propose a layer map for a new drawing set (make-para-plan).",
+ "groups": {
+  "wall": {
+   "label": "Walls",
+   "dxf": "DW-WALL",
+   "ink": "#24271d",
+   "weight": 1.1
+  },
+  "col": {
+   "label": "Columns & shear walls",
+   "dxf": "DW-COL",
+   "ink": "#24271d",
+   "weight": 1.1
+  },
+  "open": {
+   "label": "Doors & windows",
+   "dxf": "DW-OPEN",
+   "ink": "#7d8d5a",
+   "weight": 0.8
+  },
+  "stair": {
+   "label": "Stairs & lifts",
+   "dxf": "DW-STAIR",
+   "ink": "#9ba18b",
+   "weight": 0.7
+  },
+  "car": {
+   "label": "Car parking",
+   "dxf": "DW-CAR",
+   "ink": "#c9cdb9",
+   "weight": 0.6
+  },
+  "void": {
+   "label": "Voids & cut-outs",
+   "dxf": "DW-VOID",
+   "ink": "#c9cdb9",
+   "weight": 0.6,
+   "dash": [
+    3,
+    3
+   ]
+  },
+  "misc": {
+   "label": "Other linework",
+   "dxf": "DW-MISC",
+   "ink": "#b4b9a4",
+   "weight": 0.6
+  },
+  "fin": {
+   "label": "Façade fins & cladding",
+   "dxf": "DW-FIN",
+   "ink": "#a7ae96",
+   "weight": 0.5
+  },
+  "rail": {
+   "label": "Railings",
+   "dxf": "DW-RAIL",
+   "ink": "#8f957f",
+   "weight": 0.6
+  },
+  "hidden": {
+   "label": "Hidden / overhead",
+   "dxf": "DW-HIDDEN",
+   "ink": "#b4b9a4",
+   "weight": 0.5,
+   "dash": [
+    4,
+    3
+   ]
+  },
+  "cut": {
+   "label": "Cut structure (sections)",
+   "dxf": "DW-CUT",
+   "ink": "#24271d",
+   "weight": 1.4
+  },
+  "elev": {
+   "label": "Elevation linework",
+   "dxf": "DW-ELEV",
+   "ink": "#55594a",
+   "weight": 0.6
+  },
+  "level": {
+   "label": "Level & ground lines",
+   "dxf": "DW-LEVEL",
+   "ink": "#7d8d5a",
+   "weight": 0.6,
+   "dash": [
+    8,
+    4
+   ]
+  },
+  "bua": {
+   "label": "Built-up area outline",
+   "dxf": "DW-BUA"
+  },
+  "diag": {
+   "label": "Area diagram",
+   "dxf": "DW-DIAG"
+  },
+  "ded": {
+   "label": "Area deductions",
+   "dxf": "DW-DED"
+  },
+  "rera": {
+   "label": "RERA carpet outline",
+   "dxf": "DW-RERA"
+  }
+ },
+ "drawOrder": [
+  "car",
+  "misc",
+  "hidden",
+  "void",
+  "fin",
+  "rail",
+  "elev",
+  "level",
+  "stair",
+  "open",
+  "col",
+  "wall",
+  "cut"
+ ],
+ "export": {
+  "cars": "DW-CARS",
+  "carsNew": "DW-CARS-NEW",
+  "unit": "DW-UNIT-{USE}",
+  "unitText": "DW-UNIT-TEXT",
+  "area": "DW-AREA-{KIND}",
+  "outline": "DW-OUTLINE",
+  "site": "DW-SITE",
+  "title": "DW-TITLE",
+  "sheet": "DW-SHEET",
+  "table": "DW-TABLE",
+  "tableText": "DW-TABLE-TEXT",
+  "levelText": "DW-LEVEL-TEXT",
+  "core": "DW-CORE"
+ },
+ "uses": {
+  "office": {
+   "label": "Office",
+   "color": "#d6e6bd",
+   "ink": "#3d5a1c"
+  },
+  "refuge": {
+   "label": "Refuge",
+   "color": "#f6cf98",
+   "ink": "#8a4b00"
+  },
+  "common": {
+   "label": "Common",
+   "color": "#dcdccf",
+   "ink": "#55584a"
+  },
+  "sale": {
+   "label": "Sale",
+   "color": "#cfe3b4",
+   "ink": "#3d5a1c"
+  },
+  "rehab": {
+   "label": "Rehab",
+   "color": "#c5d6ee",
+   "ink": "#2c4a75"
+  },
+  "flat": {
+   "label": "Flat",
+   "color": "#d9e7c6",
+   "ink": "#3d5a1c"
+  },
+  "shop": {
+   "label": "Shop",
+   "color": "#f0dcb8",
+   "ink": "#7a4a08"
+  }
+ },
+ "sources": {
+  "dhuruwadi": {
+   "WALL": "wall",
+   "wall SPA": "wall",
+   "Column": "col",
+   "COLUMN SPA": "col",
+   "WALL HAT": "wall",
+   "DOOR": "open",
+   "WIN": "open",
+   "Window SPA": "open",
+   "Glass SPA": "open",
+   "STAIRCASE": "stair",
+   "Stair SPA": "stair",
+   "Staircase hatch": "stair",
+   "BIG CAR": "car",
+   "SMALL CAR": "car",
+   "VOID": "void",
+   "CHAJJA": "wall",
+   "LINE": "misc",
+   "Dotted SPA": "misc",
+   "BUA": "bua",
+   "AR-DIAG": "diag",
+   "DEDUCTION": "ded",
+   "RERA": "rera",
+   "arrow": "misc"
+  },
+  "bandra": {
+   "A-WALL": "wall",
+   "A-WALL-BASEMENT": "wall",
+   "A-WALL-LEDGE": "wall",
+   "I-PARTITION": "wall",
+   "S-COL": "col",
+   "S-STOP COL": "col",
+   "A-WIN": "open",
+   "A-DOOR": "open",
+   "A-STAIR": "stair",
+   "A-CARPARK": "car",
+   "A-RAMP": "misc",
+   "SER-CUTOUTS-FLOOR": "void",
+   "SER-CUTOUTS-WALL": "void",
+   "A-FINS": "fin",
+   "A-RECKLI": "fin",
+   "A-RAILING": "rail",
+   "A-HIDDEN": "hidden",
+   "S-RCC-SEC": "cut",
+   "A-ELE 01": "elev",
+   "A-ELE 02": "elev",
+   "A-ELE 03": "elev",
+   "A-ELE 04": "elev",
+   "A-ELE 05": "elev",
+   "A-ELE 06": "elev",
+   "A-GROUND LINE": "level",
+   "floor line": "level",
+   "I-FUR-FIXED": "misc",
+   "A-ON HOLD": "misc",
+   "A-SUNK N SERV SLAB PLINE": "misc",
+   "$-EDGE CONDITION": "misc",
+   "S-FABRICATED STRUCTURE": "misc",
+   "SER-DRAIN": "misc"
+  }
+ },
+ "areaSources": {
+  "bandra": {
+   "A-AREA-FSI-SALE": "sale",
+   "A-AREA-FSI-REHAB": "rehab",
+   "A-AREA-REFUGE": "refuge"
+  }
+ },
+ "keywords": [
+  [
+   "hidden",
+   [
+    "hidden",
+    "hid\\b",
+    "dash",
+    "overhead",
+    "above",
+    "proj(ection)?\\b"
+   ]
+  ],
+  [
+   "level",
+   [
+    "ground ?line",
+    "\\bgl\\b",
+    "floor ?line",
+    "level ?line",
+    "\\blvl\\b"
+   ]
+  ],
+  [
+   "cut",
+   [
+    "rcc.?sec",
+    "sec(tion)?.?cut",
+    "\\bcut\\b",
+    "s-?slab.?sec",
+    "beam.?sec"
+   ]
+  ],
+  [
+   "elev",
+   [
+    "\\bele(v|vation)?\\b",
+    "\\bele\\s?\\d",
+    "elevation",
+    "facade line"
+   ]
+  ],
+  [
+   "col",
+   [
+    "\\bcol(umn)?s?\\b",
+    "s-?col",
+    "shear",
+    "\\bpier"
+   ]
+  ],
+  [
+   "open",
+   [
+    "door",
+    "\\bdr\\b",
+    "win(dow)?",
+    "glaz",
+    "glass",
+    "\\bvent",
+    "opening",
+    "louv"
+   ]
+  ],
+  [
+   "stair",
+   [
+    "stair",
+    "\\bstr\\b",
+    "lift",
+    "elev(ator)?\\b",
+    "\\bramp\\b",
+    "escal",
+    "step"
+   ]
+  ],
+  [
+   "car",
+   [
+    "car\\b",
+    "carpark",
+    "parking",
+    "\\bcp\\b",
+    "vehicle"
+   ]
+  ],
+  [
+   "void",
+   [
+    "void",
+    "cut.?out",
+    "shaft",
+    "duct",
+    "\\bopen to"
+   ]
+  ],
+  [
+   "fin",
+   [
+    "\\bfin",
+    "cladd",
+    "louvre",
+    "reckli",
+    "mullion",
+    "jaali"
+   ]
+  ],
+  [
+   "rail",
+   [
+    "rail",
+    "balust",
+    "parapet"
+   ]
+  ],
+  [
+   "wall",
+   [
+    "wall",
+    "\\bwl\\b",
+    "partition",
+    "brick",
+    "block ?work",
+    "chajja",
+    "ledge",
+    "\\bmasonry",
+    "a-?wall"
+   ]
+  ],
+  [
+   "misc",
+   [
+    "compound",
+    "boundary",
+    "\\bplot\\b",
+    "\\bsite\\b",
+    "\\broad\\b",
+    "tree",
+    "landscape",
+    "furn",
+    "fixture",
+    "sanitary",
+    "toilet",
+    "plumb",
+    "kitchen",
+    "line",
+    "misc",
+    "detail"
+   ]
+  ]
+ ],
+ "ignoreKeywords": [
+  "text",
+  "txt",
+  "dim",
+  "anno",
+  "title",
+  "sheet",
+  "border",
+  "frame",
+  "hatch",
+  "defpoint",
+  "viewport",
+  "vport",
+  "grid ?line",
+  "tag",
+  "note",
+  "symbol",
+  "north",
+  "logo",
+  "\\bxref"
+ ],
+ "areaKeywords": [
+  [
+   "refuge",
+   [
+    "refuge"
+   ]
+  ],
+  [
+   "rehab",
+   [
+    "rehab"
+   ]
+  ],
+  [
+   "sale",
+   [
+    "sale",
+    "fsi",
+    "bua",
+    "built.?up"
+   ]
+  ]
+ ]
+}
