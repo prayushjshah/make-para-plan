@@ -5,6 +5,12 @@ sections, elevations) into a **live, linked parametric web app** for that
 building, the way the Bandra, Dhuruwadi (Prabhadevi) and Basant Park apps were
 made by hand.
 
+<!-- demo-gif:start -->
+<p align="center">
+  <img src="docs/demo.gif" alt="A make-para-plan app: dragging a façade and a floor line updates the plan, section, 3D model and area totals together; adding typical floors; then the area statement" width="100%">
+</p>
+<!-- demo-gif:end -->
+
 In the app every drawing, the 3D model and the area statements move together
 when you edit:
 
