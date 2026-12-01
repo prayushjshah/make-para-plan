@@ -23,9 +23,6 @@ It exports the whole drawing set (DXF), the numbers (Excel) and an MCGM PreDCR
 approval set. Nothing is generated from nothing: the app shows the architect's
 own linework, re-mapped live through the edits.
 
-**Live demo** (built in CI from the synthetic test tower, no client data):
-`https://<your-user>.github.io/make-para-plan/`
-
 ## Use it
 
 1. Install the skill (Windows: double-click `install.bat`, or copy this folder to
